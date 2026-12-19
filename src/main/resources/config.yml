@@ -1,0 +1,186 @@
+# ===== SKRZYNKI =====
+# Kolory: &a &b &c itd. Po zmianach wpisz /skrzynka reload
+
+# Wysokość hologramu nad skrzynką (jeśli napisy są za nisko/wysoko, zmień)
+hologram-height: 0.9
+
+messages:
+  prefix: "&8[&6Skrzynki&8] "
+  no-permission: "&cNie masz uprawnień."
+  player-only: "&cTa komenda jest tylko dla graczy."
+  unknown-crate: "&cNie ma takiej skrzynki. Użyj &e/skrzynka list&c."
+  player-offline: "&cGracz &e%gracz% &cnie jest online."
+  key-given: "&7Dałeś &e%ilosc%x &7klucz do &r%skrzynka% &7graczowi &e%gracz%&7."
+  key-received: "&7Otrzymałeś &e%ilosc%x &7klucz do &r%skrzynka%&7!"
+  crate-set: "&aUstawiono skrzynkę &r%skrzynka% &ana tym bloku."
+  crate-removed: "&aUsunięto skrzynkę z tego bloku."
+  cant-break: "&cNie możesz zniszczyć skrzynki. (Admin: &e/skrzynka remove&c)"
+  not-a-crate: "&cTen blok nie jest skrzynką."
+  no-block: "&cSpójrz na blok (maks. 6 kratek)."
+  no-key: "&cPotrzebujesz &eklucza &cdo tej skrzynki! &7(LPM - podgląd nagród)"
+  reward: "&7Wylosowałeś: &r%reward%"
+  broadcast: "&e%player% &7otworzył &r%crate% &7i wylosował: &r%reward%&7!"
+  reloaded: "&aPrzeładowano konfigurację."
+  usage-give: "&cUżycie: /skrzynka give <gracz> <skrzynka> [ilość]"
+  usage-giveall: "&cUżycie: /skrzynka giveall <skrzynka> [ilość]"
+
+crates:
+  zwykla:
+    name: "&a&lZwykła Skrzynka"
+    particle: END_ROD
+    key:
+      material: TRIPWIRE_HOOK
+      name: "&a&lKlucz &7- &aZwykła Skrzynka"
+      lore:
+        - "&7Kliknij PPM na skrzynce,"
+        - "&7aby ją otworzyć!"
+    hologram:
+      - "&a&lZWYKŁA SKRZYNKA"
+      - "&7PPM z kluczem - otwórz"
+      - "&7LPM - podgląd nagród"
+    rewards:
+      jedzenie:
+        material: COOKED_BEEF
+        amount: 16
+        name: "&6Stek x16"
+        chance: 30
+      zelazo:
+        material: IRON_INGOT
+        amount: 16
+        name: "&fŻelazo x16"
+        chance: 25
+      zloto:
+        material: GOLD_INGOT
+        amount: 8
+        name: "&eZłoto x8"
+        chance: 20
+      diamenty:
+        material: DIAMOND
+        amount: 3
+        name: "&b&lDiamenty x3"
+        chance: 12
+      pieniadze:
+        material: PAPER
+        name: "&2&l$500"
+        lore:
+          - "&7Wpłata na Twoje konto"
+        chance: 10
+        commands:
+          - "eco give %player% 500"
+        give-item: false
+      netherite:
+        material: NETHERITE_INGOT
+        name: "&5&lSztabka Netherytu"
+        chance: 3
+        glow: true
+        broadcast: true
+
+  rzadka:
+    name: "&b&lRzadka Skrzynka"
+    particle: SOUL_FIRE_FLAME
+    key:
+      material: TRIPWIRE_HOOK
+      name: "&b&lKlucz &7- &bRzadka Skrzynka"
+      lore:
+        - "&7Kliknij PPM na skrzynce,"
+        - "&7aby ją otworzyć!"
+    hologram:
+      - "&b&lRZADKA SKRZYNKA"
+      - "&7PPM z kluczem - otwórz"
+      - "&7LPM - podgląd nagród"
+    rewards:
+      diamenty:
+        material: DIAMOND
+        amount: 10
+        name: "&b&lDiamenty x10"
+        chance: 30
+      zlote_jablka:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: 2
+        name: "&6&lEnchantowane Jabłka x2"
+        chance: 22
+        glow: true
+      pieniadze:
+        material: PAPER
+        name: "&2&l$3000"
+        lore:
+          - "&7Wpłata na Twoje konto"
+        chance: 20
+        commands:
+          - "eco give %player% 3000"
+        give-item: false
+      netherite:
+        material: NETHERITE_INGOT
+        amount: 3
+        name: "&5&lNetheryt x3"
+        chance: 15
+        glow: true
+      totem:
+        material: TOTEM_OF_UNDYING
+        name: "&e&lTotem Nieśmiertelności"
+        chance: 10
+        glow: true
+      beacon:
+        material: BEACON
+        name: "&b&lBeacon"
+        chance: 3
+        glow: true
+        broadcast: true
+
+  legendarna:
+    name: "&6&lLegendarna Skrzynka"
+    particle: FLAME
+    key:
+      material: TRIPWIRE_HOOK
+      name: "&6&lKlucz &7- &6Legendarna Skrzynka"
+      lore:
+        - "&7Kliknij PPM na skrzynce,"
+        - "&7aby ją otworzyć!"
+    hologram:
+      - "&6&lLEGENDARNA SKRZYNKA"
+      - "&7PPM z kluczem - otwórz"
+      - "&7LPM - podgląd nagród"
+    rewards:
+      netherite:
+        material: NETHERITE_BLOCK
+        name: "&5&lBlok Netherytu"
+        chance: 30
+        glow: true
+        broadcast: true
+      pieniadze:
+        material: PAPER
+        name: "&2&l$15000"
+        lore:
+          - "&7Wpłata na Twoje konto"
+        chance: 25
+        commands:
+          - "eco give %player% 15000"
+        give-item: false
+        broadcast: true
+      jablka:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: 8
+        name: "&6&lEnchantowane Jabłka x8"
+        chance: 20
+        glow: true
+        broadcast: true
+      elytra:
+        material: ELYTRA
+        name: "&d&lElytra"
+        chance: 12
+        glow: true
+        broadcast: true
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: 3
+        name: "&e&lTotemy x3"
+        chance: 10
+        glow: true
+        broadcast: true
+      beacon:
+        material: BEACON
+        amount: 2
+        name: "&b&lBeacony x2"
+        chance: 3
+        glow: true
+        broadcast: true
